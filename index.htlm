@@ -1,0 +1,205 @@
+izo_i_zlo, [14.02.2026 12:55]
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для Леры 🌙</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1a1a2e, #0f0f1b 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    padding: 20px;
+    animation: fadeIn 1.5s ease;
+}
+
+h1, h2, p {
+    text-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+.yes {
+    background: white;
+    color: #6c5ce7;
+}
+
+.no {
+    background: #6c5ce7;
+    color: white;
+    position: absolute;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: 0.3;}
+    to {opacity: 1;}
+}
+
+/* 🌑 затмение */
+.eclipse {
+    position: fixed;
+    width: 200vmax;
+    height: 200vmax;
+    background: black;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: eclipseAnim 2s forwards;
+    z-index: 5;
+}
+
+@keyframes eclipseAnim {
+    to { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* 🌠 падающая звезда */
+.shooting-star {
+    position: fixed;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(white, transparent);
+    top: -100px;
+    left: 50%;
+    transform: rotate(45deg);
+    animation: shoot 1.2s linear forwards;
+    z-index: 10;
+}
+
+@keyframes shoot {
+    to {
+        top: 120vh;
+        left: 80vw;
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h1>Лера 🌙</h1>
+    <h2>У меня для тебя маленькое путешествие...</h2>
+    <button onclick="nextQuestion()">Начать ✨</button>
+</div>
+
+<script>
+
+// ⭐ звёзды
+for (let i = 0; i < 120; i++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+    document.body.appendChild(star);
+}
+
+let step = 0;
+
+function nextQuestion() {
+    step++;
+    const main = document.getElementById("main");
+
+    if (step === 1) {
+        main.innerHTML =
+        "<h2>Помнишь дату 13 ноября 2025? 🌙</h2>" +
+        "<button class='yes' onclick='nextQuestion()'>Конечно</button>" +
+        "<button class='no' id='noBtn' onmouseover='move()'>Неа</button>";
+    }
+
+    else if (step === 2) {
+        main.innerHTML =
+        "<h2>Ты знаешь, что с того дня ты стала моим самым тёплым воспоминанием? ✨</h2>" +
+        "<p>Каждый момент рядом с тобой — особенный.</p>" +
+        "<button class='yes' onclick='nextQuestion()'>Да</button>" +
+        "<button class='no' id='noBtn' onmouseover='move()'>Сомневаюсь</button>";
+    }
+
+    else if (step === 3) {
+        main.innerHTML =
+        "<h2>Ты чувствуешь, как я на тебя смотрю? 💖</h2>" +
+        "<button class='yes' onclick='nextQuestion()'>Да...</button>" +
+        "<button class='no' id='noBtn' onmouseover='move()'>Нет</button>";
+    }
+
+    else if (step === 4) {
+        main.innerHTML =
+        "<h2>Готова услышать то, что я чувствую каждую ночь? 🌌</h2>" +
+        "<p>Это то, что сильнее слов.</p>" +
+        "<button class='yes' onclick='finalLove()'>Да</button>" +
+        "<button class='no' id='noBtn' onmouseover='move()'>Боюсь</button>";
+    }
+}
+
+function move() {
+    let btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+}
+
+function finalLove() {
+
+    // 🌠 падающая звезда
+    let star = document.createElement("div");
+    star.className = "shooting-star";
+    document.body.appendChild(star);
+
+    // 🌑 затмение
+
+izo_i_zlo, [14.02.2026 12:55]
+let eclipse = document.createElement("div");
+    eclipse.className = "eclipse";
+    document.body.appendChild(eclipse);
+
+    setTimeout(() => {
+        document.body.innerHTML =
+        "<div class='container'>" +
+        "<h1>13 ноября 2025 🌙</h1>" +
+        "<h2>С этого дня всё изменилось.</h2>" +
+        "<h1>Лера, я тебя люблю ❤️</h1>" +
+        "<p>Ты — мой свет даже в самой тёмной ночи.</p>" +
+        "</div>";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
